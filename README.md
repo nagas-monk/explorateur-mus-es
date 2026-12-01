@@ -20,9 +20,12 @@ Open the folder in VS Code, then open `index.html` with Live Preview.
 
 `node --test projet-1.test.js`
 
+`node --test projet-1.defi.test.js`
+
 ## AI usage
 
 <!-- Tools used and what for, or "none". -->
+<<<<<<< HEAD
 # Brittany museums explorer
 
 <!-- Write this README in English. Keep it short and up to date. -->
@@ -50,3 +53,10 @@ Open the folder in VS Code, then open `index.html` with Live Preview.
 ## AI usage
 
 <!-- Tools used and what for, or "none". -->
+=======
+CS.50 to hint the logic of how to awnser the questions and reformulate questions
+
+Copilot to explain the keywords and clarify the code once it works
+
+My uncle to help me coding on the 29th of october to finish all paliers 
+>>>>>>> us-1-liste
