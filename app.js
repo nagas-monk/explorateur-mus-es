@@ -2,26 +2,36 @@
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
 import { MUSEUMS } from './data/musees-bretagne.js';
-import { museumLabel } from './logic.js';
+import { museumLabel, searchMuseums } from './logic.js';
 
-// US-1 — la liste (live coding du jeudi) :
-// TODO 1 : sélectionnez le résumé (#resume) et la liste (#liste).
-// TODO 2 : dans le résumé, écrivez « 34 musées » avec MUSEUMS.length et textContent.
-// TODO 3 : pour chaque musée (for...of), créez un <li>, mettez-y museumLabel(museum)
-//          avec textContent, puis ajoutez-le à la liste (append).
-//le resume de la page
-const summary = document.querySelector(`#resume`);
-//la liste de la page, vide pour l'instant
-const list = document.querySelector(`#liste`);
+const summary = document.querySelector('#resume');
+const list = document.querySelector('#liste');
+const searchForm = document.querySelector('#recherche');
+const searchInput = document.querySelector('#champ-recherche');
+const searchMessage = document.querySelector('#erreur-recherche');
 
-//le nombre de musees, dans le resume
-summary.textContent = `${MUSEUMS.length} musees`;
-//for... of : un <li> par musee
-for(const museum of MUSEUMS){
-    //un nouveau <li>
-    const item = document.createElement(`li`);
-    //son text vient de la logique : museumLabel
+function renderMuseums(museums) {
+  list.replaceChildren();
+  summary.textContent = `${museums.length} musée${museums.length > 1 ? 's' : ''}`;
+  searchMessage.textContent = museums.length === 0
+    ? 'Aucun musée ne correspond à votre recherche.'
+    : '';
+
+  for (const museum of museums) {
+    const item = document.createElement('li');
     item.textContent = museumLabel(museum);
-    //ajoute a la fin de la liste
     list.append(item);
+  }
 }
+
+function updateSearch() {
+  renderMuseums(searchMuseums(MUSEUMS, searchInput.value));
+}
+
+searchInput.addEventListener('input', updateSearch);
+searchForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  updateSearch();
+});
+
+renderMuseums(MUSEUMS);
