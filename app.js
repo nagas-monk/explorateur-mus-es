@@ -9,29 +9,56 @@ const list = document.querySelector('#liste');
 const searchForm = document.querySelector('#recherche');
 const searchInput = document.querySelector('#champ-recherche');
 const searchMessage = document.querySelector('#erreur-recherche');
+const imageDialog = document.querySelector('#image-dialog');
 
 function renderMuseums(museums) {
-  list.replaceChildren();
-  summary.textContent = `${museums.length} musée${museums.length > 1 ? 's' : ''}`;
-  searchMessage.textContent = museums.length === 0
-    ? 'Aucun musée ne correspond à votre recherche.'
-    : '';
+  list.textContent = '';
+
+  const numberOfMuseums = museums.length;
+  let museumWord = 'musée';
+
+  if (numberOfMuseums > 1) {
+    museumWord = 'musées';
+  }
+
+  summary.textContent = numberOfMuseums + ' ' + museumWord;
+
+  if (numberOfMuseums === 0) {
+    searchMessage.textContent = 'Aucun musée ne correspond à votre recherche.';
+  } else {
+    searchMessage.textContent = '';
+  }
 
   for (const museum of museums) {
     const item = document.createElement('li');
-    item.textContent = museumLabel(museum);
+    item.textContent = museumLabel(museum) + ' ';
+
+    const imageLink = document.createElement('a');
+    imageLink.href = 'img/musee.jpg';
+    imageLink.textContent = "Plus d'informations";
+    imageLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      imageDialog.showModal();
+    });
+
+    item.append(imageLink);
     list.append(item);
   }
 }
 
 function updateSearch() {
-  renderMuseums(searchMuseums(MUSEUMS, searchInput.value));
+  const searchText = searchInput.value;
+  const matchingMuseums = searchMuseums(MUSEUMS, searchText);
+
+  renderMuseums(matchingMuseums);
+}
+
+function handleSearchSubmit(event) {
+  event.preventDefault();
+  updateSearch();
 }
 
 searchInput.addEventListener('input', updateSearch);
-searchForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  updateSearch();
-});
+searchForm.addEventListener('submit', handleSearchSubmit);
 
 renderMuseums(MUSEUMS);

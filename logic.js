@@ -33,5 +33,17 @@ export function findMuseum(museums, id) {
 // Palier 3 — countByDepartment(museums) renvoie un objet : le nombre de musées par département.
 // Exemple : { 'Finistère': 13, 'Morbihan': 10, … }. Un tableau vide donne {}.
 export function countByDepartment(museums) {
-  return museums.reduce((counts, museum) => { counts[museum.Departement] = (counts[museum.Departement] ?? 0) + 1; return counts; }, {});
+  const counts = {};
+
+  for (const museum of museums) {
+    const department = museum.Departement;
+
+    if (counts[department] === undefined || counts[department] === null) {
+      counts[department] = 0;
+    }
+
+    counts[department] = counts[department] + 1;
+  }
+
+  return counts;
 }
