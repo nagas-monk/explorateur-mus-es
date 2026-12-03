@@ -19,15 +19,26 @@ export function searchMuseums(museums, query) {
     return [...museums];
   }
 
-  return museums.filter(({Nom_officiel: name, Ville: city}) =>
+  return museums.filter(({Nom_officiel: name, Ville: city, Departement: department}) =>
     name.toLowerCase().includes(clearQuery) ||
-    city.toLowerCase().includes(clearQuery)
+    city.toLowerCase().includes(clearQuery) ||
+    (department && department.toLowerCase().includes(clearQuery))
   );
 }
 
 // US-3 — findMuseum(museums, id) renvoie le musée dont l'Identifiant vaut id, ou undefined.
 export function findMuseum(museums, id) {
   return museums.find((museum) => museum.Identifiant === id);
+}
+
+// US-3 — filterByDepartment(museums, department) renvoie un nouveau tableau :
+// les musées du département choisi, ou tous les musées si le choix est vide.
+export function filterByDepartment(museums, department) {
+  if (department === '') {
+    return [...museums];
+  }
+
+  return museums.filter((museum) => museum.Departement === department);
 }
 
 // Palier 3 — countByDepartment(museums) renvoie un objet : le nombre de musées par département.
@@ -46,4 +57,16 @@ export function countByDepartment(museums) {
   }
 
   return counts;
+}
+
+export function resultSummary(count, total) {
+  if (count === 0) {
+    return 'Aucun musée ne correspond.';  
+  }
+
+  if (count === 1) {
+    return count + ' musée sur ' + total;
+  } else {
+    return count + ' musées sur ' + total;
+  }
 }

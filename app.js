@@ -2,13 +2,14 @@
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
 import { MUSEUMS } from './data/musees-bretagne.js';
-import { museumLabel, searchMuseums } from './logic.js';
+import { museumLabel, searchMuseums, filterByDepartment } from './logic.js';
 
 const summary = document.querySelector('#resume');
 const list = document.querySelector('#liste');
 const searchForm = document.querySelector('#recherche');
 const searchInput = document.querySelector('#champ-recherche');
 const searchMessage = document.querySelector('#erreur-recherche');
+const departmentSelect = document.querySelector('#departement');
 const imageDialog = document.querySelector('#image-dialog');
 const museumName = document.querySelector('#museum-name');
 const museumCity = document.querySelector('#museum-city');
@@ -24,7 +25,7 @@ function renderMuseums(museums) {
     museumWord = 'musées';
   }
 
-  summary.textContent = numberOfMuseums + ' ' + museumWord;
+  summary.textContent = numberOfMuseums + ' ' + museumWord + ' sur 34';
 
   if (numberOfMuseums === 0) {
     searchMessage.textContent = 'Aucun musée ne correspond à votre recherche.';
@@ -54,9 +55,15 @@ function renderMuseums(museums) {
 
 function updateSearch() {
   const searchText = searchInput.value;
-  const matchingMuseums = searchMuseums(MUSEUMS, searchText);
+  const departmentMuseums = filterByDepartment(MUSEUMS, departmentSelect.value);
+  const matchingMuseums = searchMuseums(departmentMuseums, searchText);
 
   renderMuseums(matchingMuseums);
+}
+
+function handleDepartmentChange() {
+  searchInput.value = '';
+  updateSearch();
 }
 
 function handleSearchSubmit(event) {
@@ -65,5 +72,6 @@ function handleSearchSubmit(event) {
 }
 
 searchForm.addEventListener('submit', handleSearchSubmit);
+departmentSelect.addEventListener('change', handleDepartmentChange);
 
 renderMuseums(MUSEUMS);
