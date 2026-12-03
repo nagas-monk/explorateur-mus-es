@@ -116,6 +116,10 @@ input:focus-visible {
   margin: 0;
 }
 
+.museum-details p {
+  margin: var(--espace-1) 0;
+}
+
 .image-dialog img {
   display: block;
   width: 100%;

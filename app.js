@@ -10,6 +10,9 @@ const searchForm = document.querySelector('#recherche');
 const searchInput = document.querySelector('#champ-recherche');
 const searchMessage = document.querySelector('#erreur-recherche');
 const imageDialog = document.querySelector('#image-dialog');
+const museumName = document.querySelector('#museum-name');
+const museumCity = document.querySelector('#museum-city');
+const museumDepartment = document.querySelector('#museum-department');
 
 function renderMuseums(museums) {
   list.textContent = '';
@@ -38,6 +41,9 @@ function renderMuseums(museums) {
     imageLink.textContent = "Plus d'informations";
     imageLink.addEventListener('click', (event) => {
       event.preventDefault();
+      museumName.textContent = museum.Nom_officiel;
+      museumCity.textContent = museum.Ville;
+      museumDepartment.textContent = museum.Departement;
       imageDialog.showModal();
     });
 
