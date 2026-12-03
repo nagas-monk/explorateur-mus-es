@@ -75,6 +75,7 @@ function renderMuseums(museums) {
     // On ajoute le lien dans la ligne, puis la ligne dans la liste.
     item.append(imageLink);
     list.append(item);
+    item.append(favoris);
   }
 }
 
