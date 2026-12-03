@@ -164,3 +164,10 @@ a:focus-visible{
   outline: 3px solid #76a7eb;   
   outline-offset: 3px;
 }
+
+.entete{
+  background-color: var(--couleur-fond);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
