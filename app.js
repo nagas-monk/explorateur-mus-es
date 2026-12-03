@@ -64,7 +64,6 @@ function handleSearchSubmit(event) {
   updateSearch();
 }
 
-searchInput.addEventListener('input', updateSearch);
 searchForm.addEventListener('submit', handleSearchSubmit);
 
 renderMuseums(MUSEUMS);
