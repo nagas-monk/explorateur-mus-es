@@ -145,3 +145,22 @@ input:focus-visible {
 .pied {
   font-size: 0.9rem;
 }
+
+a {
+  font-weight: bold;
+  color: var(--couleur-texte);
+  border-radius: 5px;
+  padding: 3px;
+}
+
+
+a:hover{
+  background-color: #a3b6d3;
+  transition: background-color 0.3s;
+}
+
+
+a:focus-visible{
+  outline: 3px solid #76a7eb;   
+  outline-offset: 3px;
+}
