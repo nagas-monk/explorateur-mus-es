@@ -102,6 +102,9 @@ input:focus-visible {
 
 
 .liste li {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-1);
   padding: var(--espace-1) 0;
   border-bottom: 1px solid var(--couleur-bordure);
 }
@@ -113,6 +116,14 @@ input:focus-visible {
   color: var(--couleur-texte);
   background: var(--couleur-surface);
   border-color: var(--couleur-surface);
+}
+
+.liste li .favoris {
+  width: auto;
+  flex: 0 0 auto;
+  margin-left: auto;
+  white-space: nowrap;
+  text-align: center;
 }
 
 
