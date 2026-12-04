@@ -45,17 +45,13 @@ function renderMuseums(museums) {
   for (const museum of museums) {
     // On crée une ligne de liste pour le musée.
     const item = document.createElement('li');
-    item.textContent = museumLabel(museum) + ' ';
 
-    // On crée le lien permettant d'afficher les informations du musée.
-    const imageLink = document.createElement('a');
-    imageLink.href = 'img/musee.jpg';
-    imageLink.textContent = "Plus d'informations";
-    imageLink.classList.add('info');
+    // Le nom du musée ouvre sa fenêtre de détails.
+    const museumLink = document.createElement('a');
+    museumLink.href = '#';
+    museumLink.textContent = museum.Nom_officiel;
 
-    // Lors d'un clic, on ouvre une fenêtre avec les détails du musée.
-    imageLink.addEventListener('click', (event) => {
-      // On empêche le lien de changer de page.
+    museumLink.addEventListener('click', (event) => {
       event.preventDefault();
 
       // On remplace les textes de la fenêtre par les informations du musée.
@@ -63,7 +59,6 @@ function renderMuseums(museums) {
       museumCity.textContent = museum.Ville;
       museumDepartment.textContent = museum.Departement;
 
-      // On ouvre la fenêtre modale.
       imageDialog.showModal();
     });
 
@@ -72,10 +67,10 @@ function renderMuseums(museums) {
     favoris.textContent = "Ajouter au favoris";
     favoris.classList.add('favoris'); 
 
-    // On ajoute le lien dans la ligne, puis la ligne dans la liste.
-    item.append(imageLink);
-    list.append(item);
+    // Le nom est cliquable, la ville reste affichée à côté.
+    item.append(museumLink, document.createTextNode(` - ${museum.Ville}`));
     item.append(favoris);
+    list.append(item);
   }
 }
 
