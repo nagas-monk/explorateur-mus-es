@@ -79,6 +79,9 @@ function renderMuseums(museums) {
       }
     });
 
+    
+
+
     // Le nom est cliquable, la ville reste affichée à côté.
     item.append(museumLink);
     item.append(favoris);

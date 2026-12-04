@@ -135,7 +135,12 @@ input:focus-visible {
   border-bottom: 1px solid var(--couleur-bordure);
 }
 
-
+.liste li.favoris-actifs a {
+  color: var(--couleur-fond);
+  background-color: var(--couleur-accent);
+  padding: var(--espace-1) var(--espace-2);
+  border: 2px solid var(--couleur-accent);
+}
 
 
 .liste li button {
