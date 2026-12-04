@@ -2,7 +2,7 @@
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
 import { MUSEUMS } from './data/musees-bretagne.js';
-import { museumLabel, searchMuseums, filterByDepartment } from './logic.js';
+import { searchMuseums, filterByDepartment } from './logic.js';
 
 // On récupère les éléments HTML qui afficheront les résultats et les informations.
 const summary = document.querySelector('#resume');
@@ -49,7 +49,7 @@ function renderMuseums(museums) {
     // Le nom du musée ouvre sa fenêtre de détails.
     const museumLink = document.createElement('a');
     museumLink.href = '#';
-    museumLink.textContent = museum.Nom_officiel;
+    museumLink.textContent = `${museum.Nom_officiel} - ${museum.Ville}`;
 
     museumLink.addEventListener('click', (event) => {
       event.preventDefault();
@@ -64,11 +64,23 @@ function renderMuseums(museums) {
 
     // On crée un élément pour permettre d'ajouter le musée aux favoris.
     const favoris = document.createElement('button');
-    favoris.textContent = "Ajouter au favoris";
-    favoris.classList.add('favoris'); 
+    favoris.textContent = 'Ajouter aux favoris';
+    favoris.classList.add('favoris');
+    favoris.setAttribute('aria-pressed', 'false');
+    favoris.addEventListener('click', () => {
+      if (item.classList.contains('favoris-actifs')) {
+        item.classList.remove('favoris-actifs');
+        favoris.textContent = 'Ajouter aux favoris';
+        favoris.setAttribute('aria-pressed', 'false');
+      } else {
+        item.classList.add('favoris-actifs');
+        favoris.textContent = 'Retirer des favoris';
+        favoris.setAttribute('aria-pressed', 'true');
+      }
+    });
 
     // Le nom est cliquable, la ville reste affichée à côté.
-    item.append(museumLink, document.createTextNode(` - ${museum.Ville}`));
+    item.append(museumLink);
     item.append(favoris);
     list.append(item);
   }
