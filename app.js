@@ -69,7 +69,7 @@ function renderMuseums(museums) {
 
     // On crée un élément pour permettre d'ajouter le musée aux favoris.
     const favoris = document.createElement('button');
-    favoris.textContent = "Ajouter au favoris";
+    favoris.textContent = "☆";
     favoris.classList.add('favoris'); 
 
     // On ajoute le lien dans la ligne, puis la ligne dans la liste.
