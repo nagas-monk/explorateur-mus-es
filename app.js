@@ -153,12 +153,14 @@ async function start() {
     // Aucun résultat reçu signifie qu'il n'y a aucun musée à afficher.
     if (museums.length === 0) {
       state.textContent = stateMessage('empty');
+       console.log("empty");
       return;
     }
 
     // Une liste non vide est affichée après la fin du chargement.
     state.textContent = stateMessage('success');
     showList(museums);
+    console.log("success");
   } catch (error) {
     // En cas d'échec définitif, la liste est vidée et une erreur est affichée.
     museums = [];
