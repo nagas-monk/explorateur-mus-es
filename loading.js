@@ -40,14 +40,17 @@ export async function loadMuseums(url) {
 export function stateMessage(state) {
   // Chaque état correspond à un message affiché à l'utilisateur.
   if (state === 'loading') {
+    console.log("loading...");
     // Ce message indique que les données sont encore en cours de téléchargement.
     return 'Chargement des musées...';
   }
   if (state === 'error') {
+    console.log("error");
     // Ce message explique qu'aucune donnée n'a pu être récupérée.
     return 'Impossible de charger les musées. Vérifiez votre connexion, puis réessayez.';
   }
   if (state === 'empty') {
+    console.log("empty");
     // Ce message indique que la réponse ne contient aucun musée.
     return 'Aucun musée à afficher.';
   }
