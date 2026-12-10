@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="fr">
   <head>
+    <!-- Métadonnées de la page et feuille de styles utilisée. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Explorateur des musées de Bretagne</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
+    <!-- En-tête principal affichant le titre de l'application. -->
     <header class="entete">
       <h1>Musées de Bretagne</h1>
       <p>Les musées de France de la région, d'après le ministère de la Culture.</p>
@@ -14,6 +16,7 @@
 
 
     <main class="contenu">
+      <!-- Formulaire permettant de rechercher un musée, une ville ou un département. -->
       <form id="recherche" class="recherche" novalidate>
         <label for="champ-recherche">Rechercher un musée, une ville ou un département</label>
         <div class="recherche-ligne">
@@ -24,6 +27,7 @@
       </form>
 
 
+      <!-- Liste déroulante servant à filtrer les musées par département. -->
       <label for="departement">Département</label>
       <select id="departement" name="departement">
         <option value="">Tous les départements</option>
@@ -34,10 +38,13 @@
       </select>
 
 
-      <p id="resume" class="resume"> sur 34</p>
+      <!-- Zones qui indiquent l'état du chargement et affichent les résultats. -->
+      <p id="etat" class="resume" role="status" aria-live="polite"></p>
+      <p id="resume" class="resume"></p>
       <ul id="liste" class="liste"></ul>
 
 
+      <!-- Fenêtre modale contenant les détails du musée sélectionné. -->
       <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-dialog-title">
         <div class="image-dialog-entete">
           <h2 id="image-dialog-title">Détails du musée</h2>
@@ -54,10 +61,12 @@
       </dialog>
 
 
+      <!-- Zone réservée aux détails supplémentaires éventuels. -->
       <section id="detail" class="detail" aria-live="polite"></section>
     </main>
 
 
+    <!-- Pied de page indiquant la source des données. -->
     <footer class="pied">
       <p>
         Données : <a href="https://www.data.gouv.fr/datasets/musees-de-france-base-museofile">Répertoire des
@@ -66,6 +75,7 @@
     </footer>
 
 
+    <!-- Chargement du code JavaScript principal sous forme de module. -->
     <script type="module" src="app.js"></script>
   </body>
 </html>

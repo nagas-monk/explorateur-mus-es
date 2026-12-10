@@ -1,4 +1,5 @@
-/* Project #1 — a simple, readable style. Change it as you like. */
+/* Feuille de style principale de l'explorateur des musées. */
+/* Ce bloc applique le calcul standard des dimensions à tous les éléments. */
 *,
 *::before,
 *::after {
@@ -8,6 +9,10 @@
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc définit les couleurs, bordures et espacements réutilisés dans toute la page. */
+>>>>>>> us-5
 :root {
   --couleur-texte: #1c1e21;
   --couleur-fond: #ffffff;
@@ -23,6 +28,10 @@
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc règle la mise en page générale du document. */
+>>>>>>> us-5
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -34,6 +43,10 @@ body {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc limite la largeur des zones principales et ajoute leurs marges intérieures. */
+>>>>>>> us-5
 .entete,
 .contenu,
 .pied {
@@ -45,6 +58,10 @@ body {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc supprime l'espace inférieur du titre principal. */
+>>>>>>> us-5
 .entete h1 {
   margin-bottom: 0;
 }
@@ -52,6 +69,10 @@ body {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc met en évidence le texte du champ de recherche. */
+>>>>>>> us-5
 .recherche label {
   display: block;
   font-weight: 700;
@@ -61,6 +82,10 @@ body {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc place le champ de recherche et son bouton sur une même ligne. */
+>>>>>>> us-5
 .recherche-ligne {
   display: flex;
   gap: var(--espace-1);
@@ -69,6 +94,10 @@ body {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc habille le champ de saisie de recherche. */
+>>>>>>> us-5
 .recherche input {
   flex: 1;
   min-width: 0;
@@ -81,6 +110,10 @@ body {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc applique un style commun à tous les boutons. */
+>>>>>>> us-5
 button {
   padding: var(--espace-1) var(--espace-2);
   font: inherit;
@@ -94,6 +127,10 @@ button {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc affiche une indication visible lorsque un bouton ou un champ reçoit le clavier. */
+>>>>>>> us-5
 button:focus-visible,
 input:focus-visible {
   outline: 3px solid var(--couleur-accent);
@@ -103,6 +140,10 @@ input:focus-visible {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc met en valeur les messages d'erreur de recherche. */
+>>>>>>> us-5
 .erreur {
   min-height: 1.5em;
   color: var(--couleur-erreur);
@@ -112,6 +153,10 @@ input:focus-visible {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc affiche les résumés et états en gras. */
+>>>>>>> us-5
 .resume {
   font-weight: 700;
 }
@@ -119,6 +164,10 @@ input:focus-visible {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc retire les puces et les espaces internes de la liste des musées. */
+>>>>>>> us-5
 .liste {
   padding: 0;
   list-style: none;
@@ -127,6 +176,10 @@ input:focus-visible {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc organise chaque ligne de musée dans la liste. */
+>>>>>>> us-5
 .liste li {
   display: flex;
   align-items: center;
@@ -135,9 +188,20 @@ input:focus-visible {
   border-bottom: 1px solid var(--couleur-bordure);
 }
 
+/* Ce bloc met en évidence le lien d'un musée placé dans les favoris. */
+.liste li.favoris-actifs a {
+  color: var(--couleur-fond);
+  background-color: var(--couleur-accent);
+  padding: var(--espace-1) var(--espace-2);
+  border: 2px solid var(--couleur-accent);
+}
 
 
+<<<<<<< HEAD
 
+=======
+/* Ce bloc règle l'apparence générale des boutons placés dans une ligne. */
+>>>>>>> us-5
 .liste li button {
   width: 100%;
   text-align: left;
@@ -147,6 +211,10 @@ input:focus-visible {
 }
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc place et habille le bouton des favoris à droite de chaque musée. */
+>>>>>>> us-5
 .liste li .favoris {
   width: auto;
   flex: 0 0 auto;
@@ -161,6 +229,10 @@ input:focus-visible {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc met en forme la zone de détails lorsqu'elle contient du texte. */
+>>>>>>> us-5
 .detail:not(:empty) {
   margin-top: var(--espace-3);
   padding: var(--espace-2);
@@ -171,6 +243,10 @@ input:focus-visible {
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc réduit la taille du texte dans le pied de page. */
+>>>>>>> us-5
 .pied {
   font-size: 0.9rem;
 }
@@ -178,17 +254,26 @@ input:focus-visible {
 
 
 
+<<<<<<< HEAD
 /*Liste des musées*/
+=======
+/* Ce bloc met en forme les liens représentant les noms des musées. */
+>>>>>>> us-5
 a {
   font-weight: bold;
   color: var(--couleur-texte);
   border-radius: 5px;
   padding: 3px;
+  text-decoration: none;
 }
 
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc change temporairement l'arrière-plan d'un lien au survol. */
+>>>>>>> us-5
 a:hover{
   background-color: #a3b6d3;
   transition: background-color 0.3s;
@@ -197,6 +282,10 @@ a:hover{
 
 
 
+<<<<<<< HEAD
+=======
+/* Ce bloc souligne visuellement un lien sélectionné avec le clavier. */
+>>>>>>> us-5
 a:focus-visible{
   outline: 3px solid #76a7eb;   
   outline-offset: 3px;
@@ -205,7 +294,11 @@ a:focus-visible{
 
 
 
+<<<<<<< HEAD
 /*En-tete qui se glisse*/
+=======
+/* Ce bloc garde l'en-tête visible lors du défilement de la page. */
+>>>>>>> us-5
 .entete{
   background-color: var(--couleur-fond);
   position: sticky;
@@ -216,7 +309,11 @@ a:focus-visible{
 
 
 
+<<<<<<< HEAD
 /*Liste déroulante*/
+=======
+/* Ce bloc met en forme la liste déroulante des départements. */
+>>>>>>> us-5
 #departement{
   font-size: 17px;
   border-radius: 5px;

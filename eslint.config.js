@@ -1,6 +1,6 @@
-// ESLint configuration for project #1: browser code (the page) and Node code (the tests).
-// Recommended rules + the style expected in this course: === only, const/let, no var.
-// Function parameters not used yet are allowed: the starter files declare functions you complete.
+// Ce fichier configure ESLint pour vérifier le code JavaScript du navigateur et des tests.
+// Il impose les règles du cours : comparaisons strictes, const ou let, sans var.
+// Les paramètres non utilisés restent autorisés dans les fonctions à compléter.
 import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import globals from 'globals';

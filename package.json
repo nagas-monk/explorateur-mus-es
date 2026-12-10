@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test projet-1.test.js",
+    "test": "node --test projet-1.test.js projet-1.defi.test.js projet-1-us4.test.js",
     "lint": "eslint ."
   },
   "devDependencies": {

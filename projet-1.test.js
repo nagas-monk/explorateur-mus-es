@@ -1,6 +1,5 @@
-// Tests for project #1 — run them with: node --test projet-1.test.js
-// Only the logic (logic.js) is tested; the display (app.js) is checked in the browser.
-// This file works in two places: in the week folder (next to projet-1/) and at the root of your project.
+// Tests du projet n°1 : ils vérifient les fonctions de logique contenues dans logic.js.
+// Ils se lancent avec la commande node --test projet-1.test.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

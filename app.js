@@ -1,8 +1,8 @@
-// Project #1 — the display: it reads and writes the page. Checked in the browser, not by the tests.
-// The two import lines are already written: they bring the data and the functions of logic.js
-// (modules are explained in week 10). Open the page with Live Preview, never with a double click.
-import { MUSEUMS } from './data/musees-bretagne.js';
-import { museumLabel, searchMuseums, filterByDepartment } from './logic.js';
+// Projet n°1 : ce fichier gère l'affichage de la page dans le navigateur.
+// Il importe les fonctions qui chargent, filtrent et recherchent les musées.
+import { BACKUP_URL, buildMuseumsUrl } from './api.js';
+import { loadMuseumsWithBackup, stateMessage } from './loading.js';
+import { searchMuseums, filterByDepartment } from './logic.js';
 
 // On récupère les éléments HTML qui afficheront les résultats et les informations.
 const summary = document.querySelector('#resume');
@@ -15,14 +15,18 @@ const imageDialog = document.querySelector('#image-dialog');
 const museumName = document.querySelector('#museum-name');
 const museumCity = document.querySelector('#museum-city');
 const museumDepartment = document.querySelector('#museum-department');
+const state = document.querySelector('#etat');
+
+// Cette variable conserve tous les musées chargés depuis l'API ou la copie locale.
+let museums = [];
 
 // Cette fonction affiche dans la page la liste des musées reçue.
-function renderMuseums(museums) {
+function showList(visibleMuseums) {
   // On vide la liste avant d'afficher les nouveaux résultats.
   list.textContent = '';
 
   // On compte le nombre de musées à afficher.
-  const numberOfMuseums = museums.length;
+  const numberOfMuseums = visibleMuseums.length;
   let museumWord = 'musée';
 
   // On utilise le pluriel si plusieurs musées sont affichés.
@@ -31,7 +35,7 @@ function renderMuseums(museums) {
   }
 
   // On écrit le résumé dans l'élément prévu à cet effet.
-  summary.textContent = numberOfMuseums + ' ' + museumWord + ' sur 34';
+  summary.textContent = numberOfMuseums + ' ' + museumWord + ' sur ' + museums.length;
 
   // On affiche un message si aucun musée ne correspond.
   if (numberOfMuseums === 0) {
@@ -42,20 +46,17 @@ function renderMuseums(museums) {
   }
 
   // On parcourt chaque musée pour créer un élément dans la liste HTML.
-  for (const museum of museums) {
+  for (const museum of visibleMuseums) {
     // On crée une ligne de liste pour le musée.
     const item = document.createElement('li');
-    item.textContent = museumLabel(museum) + ' ';
 
-    // On crée le lien permettant d'afficher les informations du musée.
-    const imageLink = document.createElement('a');
-    imageLink.href = 'img/musee.jpg';
-    imageLink.textContent = "Plus d'informations";
-    imageLink.classList.add('info');
+    // Le nom du musée ouvre sa fenêtre de détails.
+    const museumLink = document.createElement('a');
+    museumLink.href = '#';
+    museumLink.textContent = `${museum.Nom_officiel} - ${museum.Ville}`;
 
-    // Lors d'un clic, on ouvre une fenêtre avec les détails du musée.
-    imageLink.addEventListener('click', (event) => {
-      // On empêche le lien de changer de page.
+    // Ce bloc ouvre la fenêtre des détails lors du clic sur le nom du musée.
+    museumLink.addEventListener('click', (event) => {
       event.preventDefault();
 
       // On remplace les textes de la fenêtre par les informations du musée.
@@ -63,19 +64,36 @@ function renderMuseums(museums) {
       museumCity.textContent = museum.Ville;
       museumDepartment.textContent = museum.Departement;
 
-      // On ouvre la fenêtre modale.
       imageDialog.showModal();
     });
 
     // On crée un élément pour permettre d'ajouter le musée aux favoris.
     const favoris = document.createElement('button');
+<<<<<<< HEAD
     favoris.textContent = "☆";
     favoris.classList.add('favoris'); 
+=======
+    favoris.textContent = 'Ajouter aux favoris';
+    favoris.classList.add('favoris');
+    favoris.setAttribute('aria-pressed', 'false');
+    // Ce bloc ajoute ou retire le musée de la liste des favoris.
+    favoris.addEventListener('click', () => {
+      if (item.classList.contains('favoris-actifs')) {
+        item.classList.remove('favoris-actifs');
+        favoris.textContent = 'Ajouter aux favoris';
+        favoris.setAttribute('aria-pressed', 'false');
+      } else {
+        item.classList.add('favoris-actifs');
+        favoris.textContent = 'Retirer des favoris';
+        favoris.setAttribute('aria-pressed', 'true');
+      }
+    });
+>>>>>>> us-5
 
-    // On ajoute le lien dans la ligne, puis la ligne dans la liste.
-    item.append(imageLink);
-    list.append(item);
+    // Le nom est cliquable, la ville reste affichée à côté.
+    item.append(museumLink);
     item.append(favoris);
+    list.append(item);
   }
 }
 
@@ -85,13 +103,13 @@ function updateSearch() {
   const searchText = searchInput.value;
 
   // On conserve d'abord les musées du département sélectionné.
-  const departmentMuseums = filterByDepartment(MUSEUMS, departmentSelect.value);
+  const departmentMuseums = filterByDepartment(museums, departmentSelect.value);
 
   // Puis on cherche le texte uniquement dans cette liste.
   const matchingMuseums = searchMuseums(departmentMuseums, searchText);
 
   // On affiche les musées trouvés.
-  renderMuseums(matchingMuseums);
+  showList(matchingMuseums);
 }
 
 // Cette fonction réagit au changement de département.
@@ -114,9 +132,47 @@ function handleSearchSubmit(event) {
 
 // Lors de l'envoi du formulaire, on appelle la fonction de recherche.
 searchForm.addEventListener('submit', handleSearchSubmit);
+searchInput.addEventListener('input', updateSearch);
 
 // Lors du changement de département, on appelle la fonction correspondante.
 departmentSelect.addEventListener('change', handleDepartmentChange);
 
-// Au chargement du script, on affiche tous les musées.
-renderMuseums(MUSEUMS);
+// async : cette fonction attend la réponse des sources de données
+async function start() {
+  // await : on attend les musées, sans bloquer la page
+  // Cette fonction affiche l'état de chargement puis demande les musées.
+  state.textContent = stateMessage('loading');
+  list.textContent = '';
+  summary.textContent = '';
+  searchMessage.textContent = '';
+
+  // Ce bloc essaie de charger les données et de gérer les erreurs.
+  try {
+    // Ce bloc attend le chargement puis conserve les musées reçus.
+    const result = await loadMuseumsWithBackup(
+      buildMuseumsUrl('Bretagne'),
+      BACKUP_URL,
+    );
+    museums = result.museums;
+
+    // Aucun résultat reçu signifie qu'il n'y a aucun musée à afficher.
+    if (museums.length === 0) {
+      state.textContent = stateMessage('empty');
+       console.log("empty");
+      return;
+    }
+
+    // Une liste non vide est affichée après la fin du chargement.
+    state.textContent = stateMessage('success');
+    showList(museums);
+    console.log("success");
+  } catch (error) {
+    // En cas d'échec définitif, la liste est vidée et une erreur est affichée.
+    museums = [];
+    state.textContent = stateMessage('error');
+    console.error(error);
+  }
+}
+
+// Au chargement de la page : on lance la demande
+start();
