@@ -16,9 +16,16 @@ const museumName = document.querySelector('#museum-name');
 const museumCity = document.querySelector('#museum-city');
 const museumDepartment = document.querySelector('#museum-department');
 const state = document.querySelector('#etat');
+const main = document.querySelector('main');
 
 // Cette variable conserve tous les musées chargés depuis l'API ou la copie locale.
 let museums = [];
+
+function setPageState(value) {
+  main.dataset.state = value;
+  main.setAttribute('aria-busy', value === 'loading' ? 'true' : 'false');
+  state.textContent = stateMessage(value);
+}
 
 // Cette fonction affiche dans la page la liste des musées reçue.
 function showList(visibleMuseums) {
@@ -69,10 +76,6 @@ function showList(visibleMuseums) {
 
     // On crée un élément pour permettre d'ajouter le musée aux favoris.
     const favoris = document.createElement('button');
-<<<<<<< HEAD
-    favoris.textContent = "☆";
-    favoris.classList.add('favoris'); 
-=======
     favoris.textContent = 'Ajouter aux favoris';
     favoris.classList.add('favoris');
     favoris.setAttribute('aria-pressed', 'false');
@@ -88,7 +91,6 @@ function showList(visibleMuseums) {
         favoris.setAttribute('aria-pressed', 'true');
       }
     });
->>>>>>> us-5
 
     // Le nom est cliquable, la ville reste affichée à côté.
     item.append(museumLink);
@@ -141,7 +143,7 @@ departmentSelect.addEventListener('change', handleDepartmentChange);
 async function start() {
   // await : on attend les musées, sans bloquer la page
   // Cette fonction affiche l'état de chargement puis demande les musées.
-  state.textContent = stateMessage('loading');
+  setPageState('loading');
   list.textContent = '';
   summary.textContent = '';
   searchMessage.textContent = '';
@@ -157,19 +159,19 @@ async function start() {
 
     // Aucun résultat reçu signifie qu'il n'y a aucun musée à afficher.
     if (museums.length === 0) {
-      state.textContent = stateMessage('empty');
+      setPageState('empty');
        console.log("empty");
       return;
     }
 
     // Une liste non vide est affichée après la fin du chargement.
-    state.textContent = stateMessage('success');
+    setPageState('success');
     showList(museums);
     console.log("success");
   } catch (error) {
     // En cas d'échec définitif, la liste est vidée et une erreur est affichée.
     museums = [];
-    state.textContent = stateMessage('error');
+    setPageState('error');
     console.error(error);
   }
 }

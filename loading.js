@@ -1,6 +1,6 @@
 // Ce fichier charge les musées et gère les états de chargement, d'erreur, de succès et de liste vide.
 // Il ne manipule aucun élément HTML : seuls les appels réseau et les données sont traités ici.
-
+  
 // US-4 — loadMuseums(url) demande les musées à cette adresse et renvoie une promesse du tableau
 // des musées : le tableau « data » de la réponse. Si la réponse n'est pas ok (404, 500...),
 // elle renvoie null.
@@ -31,7 +31,6 @@ export async function loadMuseums(url) {
     return null;
   }
 }
-
 // US-5 — stateMessage(state) renvoie le message à afficher pour cet état :
 //   'loading' : 'Chargement des musées...'
 //   'error'   : 'Impossible de charger les musées. Vérifiez votre connexion, puis réessayez.'
