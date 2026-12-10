@@ -21,7 +21,7 @@ const state = document.querySelector('#etat');
 let museums = [];
 
 // Cette fonction affiche dans la page la liste des musées reçue.
-function renderMuseums(visibleMuseums) {
+function showList(visibleMuseums) {
   // On vide la liste avant d'afficher les nouveaux résultats.
   list.textContent = '';
 
@@ -104,7 +104,7 @@ function updateSearch() {
   const matchingMuseums = searchMuseums(departmentMuseums, searchText);
 
   // On affiche les musées trouvés.
-  renderMuseums(matchingMuseums);
+  showList(matchingMuseums);
 }
 
 // Cette fonction réagit au changement de département.
@@ -132,7 +132,9 @@ searchInput.addEventListener('input', updateSearch);
 // Lors du changement de département, on appelle la fonction correspondante.
 departmentSelect.addEventListener('change', handleDepartmentChange);
 
-async function initializeMuseums() {
+// async : cette fonction attend la réponse des sources de données
+async function start() {
+  // await : on attend les musées, sans bloquer la page
   // Cette fonction affiche l'état de chargement puis demande les musées.
   state.textContent = stateMessage('loading');
   list.textContent = '';
@@ -156,7 +158,7 @@ async function initializeMuseums() {
 
     // Une liste non vide est affichée après la fin du chargement.
     state.textContent = stateMessage('success');
-    renderMuseums(museums);
+    showList(museums);
   } catch (error) {
     // En cas d'échec définitif, la liste est vidée et une erreur est affichée.
     museums = [];
@@ -165,5 +167,5 @@ async function initializeMuseums() {
   }
 }
 
-// Au chargement du script, on récupère les musées actuels depuis l'API.
-initializeMuseums();
+// Au chargement de la page : on lance la demande
+start();
