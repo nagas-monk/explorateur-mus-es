@@ -138,6 +138,14 @@ input:focus-visible {
 
 
 
+/* Ce bloc met en évidence le lien d'un musée placé dans les favoris. */
+.liste li.favoris-actifs a {
+  color: var(--couleur-fond);
+  background-color: var(--couleur-accent);
+  padding: var(--espace-1) var(--espace-2);
+  border: 2px solid var(--couleur-accent);
+}
+/* Ce bloc règle l'apparence générale des boutons placés dans une ligne. */
 .liste li button {
   width: 100%;
   text-align: left;
@@ -145,8 +153,7 @@ input:focus-visible {
   background: var(--couleur-surface);
   border-color: var(--couleur-surface);
 }
-
-
+/* Ce bloc place et habille le bouton des favoris à droite de chaque musée. */
 .liste li .favoris {
   width: auto;
   flex: 0 0 auto;
@@ -157,18 +164,6 @@ input:focus-visible {
   border-radius: 10px;
   color: var(--couleur-fond);
 }
-
-.liste li.favoris-actifs .favoris {
-  background-color: #17478f;
-  border-color: #17478f;
-  
-}
-
-.liste li.favoris-actifs {
-  background-color: #dbeafe;
-  border-radius: 8px;
-}
-
 
 
 .detail:not(:empty) {
