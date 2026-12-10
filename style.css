@@ -158,6 +158,16 @@ input:focus-visible {
   color: var(--couleur-fond);
 }
 
+.liste li.favoris-actifs .favoris {
+  background-color: #17478f;
+  border-color: #17478f;
+  
+}
+
+.liste li.favoris-actifs {
+  background-color: #dbeafe;
+  border-radius: 8px;
+}
 
 
 

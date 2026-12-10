@@ -20,6 +20,7 @@ const main = document.querySelector('main');
 
 // Cette variable conserve tous les musées chargés depuis l'API ou la copie locale.
 let museums = [];
+const favoriteMuseumIds = new Set();
 
 function setPageState(value) {
   main.dataset.state = value;
@@ -76,16 +77,20 @@ function showList(visibleMuseums) {
 
     // On crée un élément pour permettre d'ajouter le musée aux favoris.
     const favoris = document.createElement('button');
-    favoris.textContent = 'Ajouter aux favoris';
     favoris.classList.add('favoris');
-    favoris.setAttribute('aria-pressed', 'false');
+    const isFavorite = favoriteMuseumIds.has(museum.Identifiant);
+    item.classList.toggle('favoris-actifs', isFavorite);
+    favoris.textContent = isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris';
+    favoris.setAttribute('aria-pressed', String(isFavorite));
     // Ce bloc ajoute ou retire le musée de la liste des favoris.
     favoris.addEventListener('click', () => {
-      if (item.classList.contains('favoris-actifs')) {
+      if (favoriteMuseumIds.has(museum.Identifiant)) {
+        favoriteMuseumIds.delete(museum.Identifiant);
         item.classList.remove('favoris-actifs');
         favoris.textContent = 'Ajouter aux favoris';
         favoris.setAttribute('aria-pressed', 'false');
       } else {
+        favoriteMuseumIds.add(museum.Identifiant);
         item.classList.add('favoris-actifs');
         favoris.textContent = 'Retirer des favoris';
         favoris.setAttribute('aria-pressed', 'true');
