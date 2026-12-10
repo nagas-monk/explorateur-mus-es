@@ -1,7 +1,6 @@
 // Project #1 — the display: it reads and writes the page. Checked in the browser, not by the tests.
-// The two import lines are already written: they bring the data and the functions of logic.js
-// (modules are explained in week 10). Open the page with Live Preview, never with a double click.
-import { MUSEUMS } from './data/musees-bretagne.js';
+import { BACKUP_URL, buildMuseumsUrl } from './api.js';
+import { loadMuseumsWithBackup, stateMessage } from './loading.js';
 import { searchMuseums, filterByDepartment } from './logic.js';
 
 // On récupère les éléments HTML qui afficheront les résultats et les informations.
@@ -15,14 +14,17 @@ const imageDialog = document.querySelector('#image-dialog');
 const museumName = document.querySelector('#museum-name');
 const museumCity = document.querySelector('#museum-city');
 const museumDepartment = document.querySelector('#museum-department');
+const state = document.querySelector('#etat');
+
+let museums = [];
 
 // Cette fonction affiche dans la page la liste des musées reçue.
-function renderMuseums(museums) {
+function renderMuseums(visibleMuseums) {
   // On vide la liste avant d'afficher les nouveaux résultats.
   list.textContent = '';
 
   // On compte le nombre de musées à afficher.
-  const numberOfMuseums = museums.length;
+  const numberOfMuseums = visibleMuseums.length;
   let museumWord = 'musée';
 
   // On utilise le pluriel si plusieurs musées sont affichés.
@@ -31,7 +33,7 @@ function renderMuseums(museums) {
   }
 
   // On écrit le résumé dans l'élément prévu à cet effet.
-  summary.textContent = numberOfMuseums + ' ' + museumWord + ' sur 34';
+  summary.textContent = numberOfMuseums + ' ' + museumWord + ' sur ' + museums.length;
 
   // On affiche un message si aucun musée ne correspond.
   if (numberOfMuseums === 0) {
@@ -42,7 +44,7 @@ function renderMuseums(museums) {
   }
 
   // On parcourt chaque musée pour créer un élément dans la liste HTML.
-  for (const museum of museums) {
+  for (const museum of visibleMuseums) {
     // On crée une ligne de liste pour le musée.
     const item = document.createElement('li');
 
@@ -95,7 +97,7 @@ function updateSearch() {
   const searchText = searchInput.value;
 
   // On conserve d'abord les musées du département sélectionné.
-  const departmentMuseums = filterByDepartment(MUSEUMS, departmentSelect.value);
+  const departmentMuseums = filterByDepartment(museums, departmentSelect.value);
 
   // Puis on cherche le texte uniquement dans cette liste.
   const matchingMuseums = searchMuseums(departmentMuseums, searchText);
@@ -124,9 +126,37 @@ function handleSearchSubmit(event) {
 
 // Lors de l'envoi du formulaire, on appelle la fonction de recherche.
 searchForm.addEventListener('submit', handleSearchSubmit);
+searchInput.addEventListener('input', updateSearch);
 
 // Lors du changement de département, on appelle la fonction correspondante.
 departmentSelect.addEventListener('change', handleDepartmentChange);
 
-// Au chargement du script, on affiche tous les musées.
-renderMuseums(MUSEUMS);
+async function initializeMuseums() {
+  state.textContent = stateMessage('loading');
+  list.textContent = '';
+  summary.textContent = '';
+  searchMessage.textContent = '';
+
+  try {
+    const result = await loadMuseumsWithBackup(
+      buildMuseumsUrl('Bretagne'),
+      BACKUP_URL,
+    );
+    museums = result.museums;
+
+    if (museums.length === 0) {
+      state.textContent = stateMessage('empty');
+      return;
+    }
+
+    state.textContent = stateMessage('success');
+    renderMuseums(museums);
+  } catch (error) {
+    museums = [];
+    state.textContent = stateMessage('error');
+    console.error(error);
+  }
+}
+
+// Au chargement du script, on récupère les musées actuels depuis l'API.
+initializeMuseums();
