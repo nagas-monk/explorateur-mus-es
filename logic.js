@@ -1,6 +1,6 @@
-// Project #1 — the logic: it computes, it never touches the page (no document here).
-// Tested by projet-1.test.js (node --test projet-1.test.js).
-// A museum is an object of the data set: { Identifiant, Nom_officiel, Ville, Departement, … }.
+// Projet n°1 : ce fichier contient les fonctions de calcul et de filtrage.
+// Ces fonctions ne modifient jamais directement la page HTML.
+// Chaque musée est représenté par un objet contenant notamment son nom, sa ville et son département.
 
 // US-1 — museumLabel(museum) renvoie « nom - ville » : 'musée de Dinan - Dinan'.
 // Le tiret est le signe moins du clavier (-), entouré de deux espaces.

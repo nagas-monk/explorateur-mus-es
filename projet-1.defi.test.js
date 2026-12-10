@@ -1,4 +1,4 @@
-// Palier 3 tests for project #1 — run them with: node --test projet-1.defi.test.js
+// Tests du palier 3 du projet n°1 : ils vérifient le comptage des musées par département.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

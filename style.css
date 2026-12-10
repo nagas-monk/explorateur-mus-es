@@ -1,4 +1,5 @@
-/* Project #1 — a simple, readable style. Change it as you like. */
+/* Feuille de style principale de l'explorateur des musées. */
+/* Ce bloc applique le calcul standard des dimensions à tous les éléments. */
 *,
 *::before,
 *::after {
@@ -8,6 +9,7 @@
 
 
 
+/* Ce bloc définit les couleurs, bordures et espacements réutilisés dans toute la page. */
 :root {
   --couleur-texte: #1c1e21;
   --couleur-fond: #ffffff;
@@ -23,6 +25,7 @@
 
 
 
+/* Ce bloc règle la mise en page générale du document. */
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -34,6 +37,7 @@ body {
 
 
 
+/* Ce bloc limite la largeur des zones principales et ajoute leurs marges intérieures. */
 .entete,
 .contenu,
 .pied {
@@ -45,6 +49,7 @@ body {
 
 
 
+/* Ce bloc supprime l'espace inférieur du titre principal. */
 .entete h1 {
   margin-bottom: 0;
 }
@@ -52,6 +57,7 @@ body {
 
 
 
+/* Ce bloc met en évidence le texte du champ de recherche. */
 .recherche label {
   display: block;
   font-weight: 700;
@@ -61,6 +67,7 @@ body {
 
 
 
+/* Ce bloc place le champ de recherche et son bouton sur une même ligne. */
 .recherche-ligne {
   display: flex;
   gap: var(--espace-1);
@@ -69,6 +76,7 @@ body {
 
 
 
+/* Ce bloc habille le champ de saisie de recherche. */
 .recherche input {
   flex: 1;
   min-width: 0;
@@ -81,6 +89,7 @@ body {
 
 
 
+/* Ce bloc applique un style commun à tous les boutons. */
 button {
   padding: var(--espace-1) var(--espace-2);
   font: inherit;
@@ -94,6 +103,7 @@ button {
 
 
 
+/* Ce bloc affiche une indication visible lorsque un bouton ou un champ reçoit le clavier. */
 button:focus-visible,
 input:focus-visible {
   outline: 3px solid var(--couleur-accent);
@@ -103,6 +113,7 @@ input:focus-visible {
 
 
 
+/* Ce bloc met en valeur les messages d'erreur de recherche. */
 .erreur {
   min-height: 1.5em;
   color: var(--couleur-erreur);
@@ -112,6 +123,7 @@ input:focus-visible {
 
 
 
+/* Ce bloc affiche les résumés et états en gras. */
 .resume {
   font-weight: 700;
 }
@@ -119,6 +131,7 @@ input:focus-visible {
 
 
 
+/* Ce bloc retire les puces et les espaces internes de la liste des musées. */
 .liste {
   padding: 0;
   list-style: none;
@@ -127,6 +140,7 @@ input:focus-visible {
 
 
 
+/* Ce bloc organise chaque ligne de musée dans la liste. */
 .liste li {
   display: flex;
   align-items: center;
@@ -135,6 +149,7 @@ input:focus-visible {
   border-bottom: 1px solid var(--couleur-bordure);
 }
 
+/* Ce bloc met en évidence le lien d'un musée placé dans les favoris. */
 .liste li.favoris-actifs a {
   color: var(--couleur-fond);
   background-color: var(--couleur-accent);
@@ -143,6 +158,7 @@ input:focus-visible {
 }
 
 
+/* Ce bloc règle l'apparence générale des boutons placés dans une ligne. */
 .liste li button {
   width: 100%;
   text-align: left;
@@ -152,6 +168,7 @@ input:focus-visible {
 }
 
 
+/* Ce bloc place et habille le bouton des favoris à droite de chaque musée. */
 .liste li .favoris {
   width: auto;
   flex: 0 0 auto;
@@ -166,6 +183,7 @@ input:focus-visible {
 
 
 
+/* Ce bloc met en forme la zone de détails lorsqu'elle contient du texte. */
 .detail:not(:empty) {
   margin-top: var(--espace-3);
   padding: var(--espace-2);
@@ -176,6 +194,7 @@ input:focus-visible {
 
 
 
+/* Ce bloc réduit la taille du texte dans le pied de page. */
 .pied {
   font-size: 0.9rem;
 }
@@ -183,7 +202,7 @@ input:focus-visible {
 
 
 
-/*Liste des musées*/
+/* Ce bloc met en forme les liens représentant les noms des musées. */
 a {
   font-weight: bold;
   color: var(--couleur-texte);
@@ -195,6 +214,7 @@ a {
 
 
 
+/* Ce bloc change temporairement l'arrière-plan d'un lien au survol. */
 a:hover{
   background-color: #a3b6d3;
   transition: background-color 0.3s;
@@ -203,6 +223,7 @@ a:hover{
 
 
 
+/* Ce bloc souligne visuellement un lien sélectionné avec le clavier. */
 a:focus-visible{
   outline: 3px solid #76a7eb;   
   outline-offset: 3px;
@@ -211,7 +232,7 @@ a:focus-visible{
 
 
 
-/*En-tete qui se glisse*/
+/* Ce bloc garde l'en-tête visible lors du défilement de la page. */
 .entete{
   background-color: var(--couleur-fond);
   position: sticky;
@@ -222,7 +243,7 @@ a:focus-visible{
 
 
 
-/*Liste déroulante*/
+/* Ce bloc met en forme la liste déroulante des départements. */
 #departement{
   font-size: 17px;
   border-radius: 5px;

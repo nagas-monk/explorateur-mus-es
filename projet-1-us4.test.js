@@ -1,8 +1,5 @@
-// Tests for project #1, US-4 (loading.js).
-// In your project: node --test projet-1-us4.test.js — in the week folder: npx vitest run projet-1-us4.test.js
-// Only loading.js is tested; the display (app.js) is checked in the browser.
-// No test uses the network: fetch is replaced by a fake one, written below.
-// This file works in two places: in the week folder (next to projet-1/) and at the root of your project.
+// Tests de l'US-4 : ils vérifient le chargement des musées dans loading.js.
+// Aucun test ne contacte Internet : la fonction fetch est remplacée par une fausse réponse.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';

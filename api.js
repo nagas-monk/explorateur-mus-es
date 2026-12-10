@@ -1,11 +1,12 @@
-// Builds the address of the API request. Already written: do not change this file.
-// Used from week 9 (fetch). Until then, the page reads the frozen copy, data/musees-bretagne.js.
-// API: data.gouv.fr tabular API, "Répertoire des Musées de France : base Muséofile" (Licence Ouverte 2.0).
+// Ce fichier construit l'adresse utilisée pour appeler l'API des musées.
+// Jusqu'à l'utilisation de l'API, la page peut lire la copie locale musees-bretagne.js.
+// L'API utilisée vient de data.gouv.fr et contient la base Muséofile.
 
+// Ces constantes identifient la ressource API à interroger.
 const RESOURCE_ID = '5ccd6238-4fb0-4b2c-b14a-581909489320';
 const API_BASE = `https://tabular-api.data.gouv.fr/api/resources/${RESOURCE_ID}/data/`;
 
-// The regions of the data set, written exactly as in the data.
+// Cette liste contient les régions exactement comme elles sont écrites dans les données.
 export const REGIONS = [
   'Auvergne-Rhône-Alpes',
   'Bourgogne-Franche-Comté',
@@ -23,8 +24,7 @@ export const REGIONS = [
   'Île-de-France',
 ];
 
-// The backup copy, in the same format as the API answer: { data, links, meta }.
-// Use it if the API does not answer (and on the day of the oral defence).
+// Cette adresse pointe vers la copie locale utilisée si l'API ne répond pas.
 export const BACKUP_URL = './data/musees-bretagne.json';
 
 /**
@@ -35,7 +35,9 @@ export const BACKUP_URL = './data/musees-bretagne.json';
  * @returns {string}
  */
 export function buildMuseumsUrl(region = 'Bretagne') {
+  // Cette région sécurisée évite d'envoyer une valeur inconnue à l'API.
   const safeRegion = REGIONS.includes(region) ? region : 'Bretagne';
+  // Les paramètres demandent tous les musées de la région sur une seule page.
   const params = new URLSearchParams({ Region__exact: safeRegion, page_size: '200' });
   return `${API_BASE}?${params}`;
 }
