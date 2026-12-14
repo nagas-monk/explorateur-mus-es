@@ -24,6 +24,10 @@ Open the folder in VS Code, then open `index.html` with Live Preview.
 
 ## AI usage
 
+## Live site :
+
+https://nagas-monk.github.io/explorateur-mus-es/
+
 <!-- Tools used and what for, or "none". -->
 CS.50 for the sytaxe and help for hints on how to do the code
 
