@@ -153,6 +153,7 @@ async function start() {
     // Aucun résultat reçu signifie qu'il n'y a aucun musée à afficher.
     if (museums.length === 0) {
       state.textContent = stateMessage('empty');
+      console.log('empty');
       return;
     }
 
